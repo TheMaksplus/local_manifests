@@ -1,0 +1,25 @@
+diff --git a/init/selinux.cpp b/init/selinux.cpp
+index 0ba5c4ae3..049bd3003 100644
+--- a/init/selinux.cpp
++++ b/init/selinux.cpp
+@@ -75,7 +75,7 @@ selabel_handle* sehandle = nullptr;
+ 
+ enum EnforcingStatus { SELINUX_PERMISSIVE, SELINUX_ENFORCING };
+ 
+-EnforcingStatus StatusFromCmdline() {
++__attribute__((unused)) EnforcingStatus StatusFromCmdline() {
+     EnforcingStatus status = SELINUX_ENFORCING;
+ 
+     import_kernel_cmdline(false,
+@@ -90,9 +90,9 @@ EnforcingStatus StatusFromCmdline() {
+ 
+ bool IsEnforcing() {
+     if (ALLOW_PERMISSIVE_SELINUX) {
+-        return StatusFromCmdline() == SELINUX_ENFORCING;
++        return false;
+     }
+-    return true;
++    return false;
+ }
+ 
+ // Forks, executes the provided program in the child, and waits for the completion in the parent.
