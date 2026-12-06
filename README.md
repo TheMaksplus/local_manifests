@@ -10,11 +10,11 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 
 | Component | Repository |
 | :--- | :--- |
-| Local Manifest & Releases | [malanchukmaksim2007-arch/local_manifests](https://github.com/malanchukmaksim2007-arch/local_manifests) |
-| Device Tree (`a7xelte`) | [malanchukmaksim2007-arch/android_device_samsung_a7xelte](https://github.com/malanchukmaksim2007-arch/android_device_samsung_a7xelte) |
-| Common Device Tree (`universal7580-common`) | [malanchukmaksim2007-arch/android_device_samsung_universal7580-common](https://github.com/malanchukmaksim2007-arch/android_device_samsung_universal7580-common) |
-| Kernel (`universal7580`, Linux 3.10) | [malanchukmaksim2007-arch/android_kernel_samsung_universal7580](https://github.com/malanchukmaksim2007-arch/android_kernel_samsung_universal7580) |
-| Vendor Blobs (`a7xelte`, `A710FXXU2CRK1`) | [malanchukmaksim2007-arch/proprietary_vendor_samsung_a7xelte](https://github.com/malanchukmaksim2007-arch/proprietary_vendor_samsung_a7xelte) |
+| Local Manifest & Releases | [TheMaksplus/local_manifests](https://github.com/TheMaksplus/local_manifests) |
+| Device Tree (`a7xelte`) | [TheMaksplus/android_device_samsung_a7xelte](https://github.com/TheMaksplus/android_device_samsung_a7xelte) |
+| Common Device Tree (`universal7580-common`) | [TheMaksplus/android_device_samsung_universal7580-common](https://github.com/TheMaksplus/android_device_samsung_universal7580-common) |
+| Kernel (`universal7580`, Linux 3.10) | [TheMaksplus/android_kernel_samsung_universal7580](https://github.com/TheMaksplus/android_kernel_samsung_universal7580) |
+| Vendor Blobs (`a7xelte`, `A710FXXU2CRK1`) | [TheMaksplus/proprietary_vendor_samsung_a7xelte](https://github.com/TheMaksplus/proprietary_vendor_samsung_a7xelte) |
 
 ---
 
@@ -25,6 +25,8 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 - **CPU `PowerHAL` & Smoothness:** Fixed `cpufreq_interactive` sysfs permissions (`0660`/`0220`) and `change_sysfs_owner()` for `CONFIG_SOC_EXYNOS7580` plus boot-time `chown` for `cpu4` in `init.samsungexynos7580.rc`, eliminating `PowerHAL` `EACCES` errors across hotplug events.
 - **Mali-T720 MP2 GPU Tuning:** Raised `GPU_MAX_CLOCK_REVISION_0` from 668 MHz to 734 MHz (within ASV table and stock thermal throttling), tuned DVFS start/highspeed/thresholds and `GPU_RUNTIME_PM_DELAY_TIME` (50 ms → 2000 ms) with `power_policy = demand` — delivering ~1% UI jank (7–8 ms median frame time) while still idling cleanly at `0 MHz` (~36–38 °C).
 - **SurfaceFlinger & 3 GB RAM Profile:** Enabled `debug.sf.latch_unsignaled=1`, `max_frame_buffer_acquired_buffers=3`, proper 3 GB RAM Dalvik heap (`192m`/`512m`), 3300 mAh `power_profile.xml`, Dual-SIM PLMN tables, Wi-Fi P2P, NFC, and Bluetooth device name (`Galaxy A7 (6)`).
+- **Hardware Video Recording & Playback (Exynos MFC OpenMAX):** Added `LineageOS/android_hardware_samsung_slsi_openmax` to the manifest so `libExynosOMX_Core.so` and `libExynosOMX_Resourcemanager.so` are built and installed, enabling full hardware H.264/MPEG4/VP8/HEVC encoding (1080p camcorder) and decoding.
+- **Full Deep Sleep (`GPSD` Wakelock Fix):** Set `RILEnabled="false"` in `gps.xml` to stop `gpsd`'s 20-second `SecRildReconnectTimer` loop from holding the `GPSD` kernel wakelock when idle.
 - **Broadcom BCM47520 GPS (LTO + SUPL v2 TLS):** Configured Android 9 `config_gpsParameters` overlay with working `gllto1/gllto2.glpals.com` 4-day LTO XTRA servers for automatic `/data/system/gps/lto2.dat` updates, and set `SuplServer`/`SuplPort` directly in `gps.xml` so `gps.universal7580.so` preserves `SuplTlsEnable="true"`, `TLSv1_2`, `SuplVersion="2"`, and `SuplGlonassCapable="true"`.
 - **Built-in Root & Security:** Compiled with LineageOS built-in `su` (`WITH_SU=true`, toggleable in Developer Options) and standard `ro.adb.secure=1`.
 
@@ -32,12 +34,12 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 
 ## Prebuilt ROM Download
 
-Download the latest signed flashable zip from **[GitHub Releases](https://github.com/malanchukmaksim2007-arch/local_manifests/releases)**.
+Download the latest signed flashable zip from **[GitHub Releases](https://github.com/TheMaksplus/local_manifests/releases)**.
 
-### Latest Release (`2026-12-06` — `v1.1-20261206`)
+### Latest Release (`2026-12-06` — `v1.2-20261206`)
 - **File:** `lineage-16.0-20261206-UNOFFICIAL-a7xelte.zip` (430 MB)
-- **MD5:** `05deda2e8fdcdf376f0807182a916f4d`
-- **SHA256:** `767945339a6e3280c32755c4a33e6fdcd2746bccd2bac662a05a2a6a093c7665`
+- **MD5:** `a7d518692403055f32b83e6466ff942e`
+- **SHA256:** `343fda421f367b822e83463834b5d56cecdf0dbf888de8d003d5e0bf06c0c823`
 
 ### Flashing Instructions (Lineage Recovery / TWRP)
 1. Boot into custom recovery (Lineage Recovery or TWRP for `a7xelte`).
@@ -57,14 +59,14 @@ repo init -u https://github.com/LineageOS/android.git -b lineage-16.0
 
 # 2. Add this local manifest
 mkdir -p .repo/local_manifests
-curl -fsSL https://raw.githubusercontent.com/malanchukmaksim2007-arch/local_manifests/lineage-16.0/universal7580.xml \
+curl -fsSL https://raw.githubusercontent.com/TheMaksplus/local_manifests/lineage-16.0/universal7580.xml \
   -o .repo/local_manifests/universal7580.xml
 
 # 3. Sync sources
 repo sync -c --no-clone-bundle --no-tags -j$(nproc)
 
 # 4. Apply required SELinux permissive patch to system/core
-curl -fsSL https://raw.githubusercontent.com/malanchukmaksim2007-arch/local_manifests/lineage-16.0/patches/system_core_selinux_permissive.patch \
+curl -fsSL https://raw.githubusercontent.com/TheMaksplus/local_manifests/lineage-16.0/patches/system_core_selinux_permissive.patch \
   | git -C system/core apply
 
 # 5. Build

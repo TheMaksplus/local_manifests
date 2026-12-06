@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
     <!-- Samsung Galaxy A7 2016 (SM-A710F / a7xelte) device, common & kernel -->
-    <project name="malanchukmaksim2007-arch/android_device_samsung_a7xelte" path="device/samsung/a7xelte" remote="github" revision="lineage-16.0" />
-    <project name="malanchukmaksim2007-arch/android_device_samsung_universal7580-common" path="device/samsung/universal7580-common" remote="github" revision="lineage-16.0" />
-    <project name="malanchukmaksim2007-arch/android_kernel_samsung_universal7580" path="kernel/samsung/universal7580" remote="github" revision="lineage-16.0" />
+    <project name="TheMaksplus/android_device_samsung_a7xelte" path="device/samsung/a7xelte" remote="github" revision="lineage-16.0" />
+    <project name="TheMaksplus/android_device_samsung_universal7580-common" path="device/samsung/universal7580-common" remote="github" revision="lineage-16.0" />
+    <project name="TheMaksplus/android_kernel_samsung_universal7580" path="kernel/samsung/universal7580" remote="github" revision="lineage-16.0" />
 
     <!-- Samsung Exynos 7580 hardware HALs & DeviceSettings -->
     <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="github" revision="lineage-16.0" />
     <project name="LineageOS/android_hardware_samsung_slsi_exynos" path="hardware/samsung_slsi/exynos" remote="github" revision="lineage-16.0" />
     <project name="LineageOS/android_hardware_samsung_slsi_exynos5" path="hardware/samsung_slsi/exynos5" remote="github" revision="lineage-16.0" />
     <project name="LineageOS/android_hardware_samsung_slsi_exynos7580" path="hardware/samsung_slsi/exynos7580" remote="github" revision="lineage-16.0" />
+    <project name="LineageOS/android_hardware_samsung_slsi_openmax" path="hardware/samsung_slsi/openmax" remote="github" revision="lineage-16.0" />
     <project name="LineageOS/android_packages_resources_devicesettings" path="packages/resources/devicesettings" remote="github" revision="lineage-16.0" />
 
     <!-- Proprietary vendor blobs -->
     <project name="TheMuppets/proprietary_vendor_samsung" path="vendor/samsung" remote="github" revision="lineage-16.0" />
-    <project name="malanchukmaksim2007-arch/proprietary_vendor_samsung_a7xelte" path="vendor/samsung/a7xelte" remote="github" revision="lineage-16.0" />
+    <project name="TheMaksplus/proprietary_vendor_samsung_a7xelte" path="vendor/samsung/a7xelte" remote="github" revision="lineage-16.0" />
 </manifest>
