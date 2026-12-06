@@ -25,6 +25,7 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 - **CPU `PowerHAL` & Smoothness:** Fixed `cpufreq_interactive` sysfs permissions (`0660`/`0220`) and `change_sysfs_owner()` for `CONFIG_SOC_EXYNOS7580` plus boot-time `chown` for `cpu4` in `init.samsungexynos7580.rc`, eliminating `PowerHAL` `EACCES` errors across hotplug events.
 - **Mali-T720 MP2 GPU Tuning:** Raised `GPU_MAX_CLOCK_REVISION_0` from 668 MHz to 734 MHz (within ASV table and stock thermal throttling), tuned DVFS start/highspeed/thresholds and `GPU_RUNTIME_PM_DELAY_TIME` (50 ms → 2000 ms) with `power_policy = demand` — delivering ~1% UI jank (7–8 ms median frame time) while still idling cleanly at `0 MHz` (~36–38 °C).
 - **SurfaceFlinger & 3 GB RAM Profile:** Enabled `debug.sf.latch_unsignaled=1`, `max_frame_buffer_acquired_buffers=3`, proper 3 GB RAM Dalvik heap (`192m`/`512m`), 3300 mAh `power_profile.xml`, Dual-SIM PLMN tables, Wi-Fi P2P, NFC, and Bluetooth device name (`Galaxy A7 (6)`).
+- **1080p60 H.264 Hardware Decoding (Exynos MFC QoS):** Raised Exynos 7580  (1080p decode) from 160 MHz INT / 416 MHz MIF to 400 MHz INT / 825 MHz MIF (and 1080p encode to 334 MHz / 667 MHz) + set   to  (1080p60) — verified 0 dropped frames over 88 s of 1080p60 H.264 playback while returning to 100 MHz INT idle on pause.
 - **Hardware Video Recording & Playback (Exynos MFC OpenMAX):** Added `LineageOS/android_hardware_samsung_slsi_openmax` to the manifest so `libExynosOMX_Core.so` and `libExynosOMX_Resourcemanager.so` are built and installed, enabling full hardware H.264/MPEG4/VP8/HEVC encoding (1080p camcorder) and decoding.
 - **Full Deep Sleep (`GPSD` Wakelock Fix):** Set `RILEnabled="false"` in `gps.xml` to stop `gpsd`'s 20-second `SecRildReconnectTimer` loop from holding the `GPSD` kernel wakelock when idle.
 - **Broadcom BCM47520 GPS (LTO + SUPL v2 TLS):** Configured Android 9 `config_gpsParameters` overlay with working `gllto1/gllto2.glpals.com` 4-day LTO XTRA servers for automatic `/data/system/gps/lto2.dat` updates, and set `SuplServer`/`SuplPort` directly in `gps.xml` so `gps.universal7580.so` preserves `SuplTlsEnable="true"`, `TLSv1_2`, `SuplVersion="2"`, and `SuplGlonassCapable="true"`.
@@ -36,10 +37,10 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 
 Download the latest signed flashable zip from **[GitHub Releases](https://github.com/TheMaksplus/local_manifests/releases)**.
 
-### Latest Release (`2026-12-06` — `v1.2-20261206`)
+### Latest Release (`2026-12-06` — `v1.3-20261206`)
 - **File:** `lineage-16.0-20261206-UNOFFICIAL-a7xelte.zip` (430 MB)
-- **MD5:** `a7d518692403055f32b83e6466ff942e`
-- **SHA256:** `343fda421f367b822e83463834b5d56cecdf0dbf888de8d003d5e0bf06c0c823`
+- **MD5:** `0123cfa97eb246d9fe807daaae4d22b5`
+- **SHA256:** `423e29e60ae14dfaa1c8eeb81e72a13dd9d3e4718dc9d1f35b07aaa2a4b141af`
 
 ### Flashing Instructions (Lineage Recovery / TWRP)
 1. Boot into custom recovery (Lineage Recovery or TWRP for `a7xelte`).
