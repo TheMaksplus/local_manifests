@@ -25,7 +25,7 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 - **CPU `PowerHAL` & Smoothness:** Fixed `cpufreq_interactive` sysfs permissions (`0660`/`0220`) and `change_sysfs_owner()` for `CONFIG_SOC_EXYNOS7580` plus boot-time `chown` for `cpu4` in `init.samsungexynos7580.rc`, eliminating `PowerHAL` `EACCES` errors across hotplug events.
 - **Mali-T720 MP2 GPU Tuning:** Raised `GPU_MAX_CLOCK_REVISION_0` from 668 MHz to 734 MHz (within ASV table and stock thermal throttling), tuned DVFS start/highspeed/thresholds and `GPU_RUNTIME_PM_DELAY_TIME` (50 ms → 2000 ms) with `power_policy = demand` — delivering ~1% UI jank (7–8 ms median frame time) while still idling cleanly at `0 MHz` (~36–38 °C).
 - **SurfaceFlinger & 3 GB RAM Profile:** Enabled `debug.sf.latch_unsignaled=1`, `max_frame_buffer_acquired_buffers=3`, proper 3 GB RAM Dalvik heap (`192m`/`512m`), 3300 mAh `power_profile.xml`, Dual-SIM PLMN tables, Wi-Fi P2P, NFC, and Bluetooth device name (`Galaxy A7 (6)`).
-- **Broadcom BCM47520 GPS:** Enabled `SuplTlsEnable="true"`, `SuplSslMethod="TLSv1_2"`, `SuplVersion="2"`, and `SuplGlonassCapable="true"` in `gps.xml` (verified with `GlobalSign Root CA` in `/system/bin/gps.cer` and `supl.google.com:7275`).
+- **Broadcom BCM47520 GPS (LTO + SUPL v2 TLS):** Configured Android 9 `config_gpsParameters` overlay with working `gllto1/gllto2.glpals.com` 4-day LTO XTRA servers for automatic `/data/system/gps/lto2.dat` updates, and set `SuplServer`/`SuplPort` directly in `gps.xml` so `gps.universal7580.so` preserves `SuplTlsEnable="true"`, `TLSv1_2`, `SuplVersion="2"`, and `SuplGlonassCapable="true"`.
 - **Built-in Root & Security:** Compiled with LineageOS built-in `su` (`WITH_SU=true`, toggleable in Developer Options) and standard `ro.adb.secure=1`.
 
 ---
@@ -34,15 +34,15 @@ Tested on `SM-A710F` (`hw_rev=3`, bootloader `A710FXXS2CTJ3`, baseband `A710FXXU
 
 Download the latest signed flashable zip from **[GitHub Releases](https://github.com/malanchukmaksim2007-arch/local_manifests/releases)**.
 
-### Latest Release (`2026-12-05`)
-- **File:** `lineage-16.0-20261205-UNOFFICIAL-a7xelte.zip` (429 MB)
-- **MD5:** `c356e6887a6c92390553d78032415263`
-- **SHA256:** `a8738ae6209ae2cd781ff31f158ede6d77098ce262c96611df22b96575fcacd1`
+### Latest Release (`2026-12-06` — `v1.1-20261206`)
+- **File:** `lineage-16.0-20261206-UNOFFICIAL-a7xelte.zip` (430 MB)
+- **MD5:** `05deda2e8fdcdf376f0807182a916f4d`
+- **SHA256:** `767945339a6e3280c32755c4a33e6fdcd2746bccd2bac662a05a2a6a093c7665`
 
 ### Flashing Instructions (Lineage Recovery / TWRP)
 1. Boot into custom recovery (Lineage Recovery or TWRP for `a7xelte`).
 2. *(Clean install)* Perform **Factory Reset / Wipe Data, Cache, Dalvik/ART Cache**. *(Dirty flash from an earlier build of this ROM)* Wipe Cache/Dalvik only.
-3. Flash `lineage-16.0-20261205-UNOFFICIAL-a7xelte.zip` (from MicroSD, internal storage, or `adb sideload`).
+3. Flash `lineage-16.0-20261206-UNOFFICIAL-a7xelte.zip` (from MicroSD, internal storage, or `adb sideload`).
 4. Optionally flash OpenGApps ARM64 9.0 (Pico/Nano) before first boot.
 5. Reboot to system.
 
